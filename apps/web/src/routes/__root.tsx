@@ -4,35 +4,24 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 
 function RootLayout() {
   return (
-    <div className="min-h-svh bg-background">
-      <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
-        <header className="mb-8 flex items-center justify-between rounded-2xl border border-border/70 bg-card/70 px-4 py-3 backdrop-blur">
-          <div>
-            <p className="text-sm font-medium text-foreground">
-              TanStack Router
-            </p>
-            <p className="text-xs text-muted-foreground">
-              apps/web now uses file-based routing
-            </p>
-          </div>
-          <nav className="flex items-center gap-2 text-sm">
+    <>
+      <div className="flex min-h-svh p-6">
+        <main className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
+          <nav className="flex items-center gap-3 font-mono text-sm text-muted-foreground">
             <Link
               to="/"
               activeOptions={{ exact: true }}
-              className="rounded-md px-3 py-2 text-muted-foreground transition-colors hover:text-foreground [&.active]:bg-foreground [&.active]:text-background"
+              className="py-1 transition-colors hover:text-foreground [&.active]:text-foreground"
             >
               Home
             </Link>
             <Link
               to="/about"
-              className="rounded-md px-3 py-2 text-muted-foreground transition-colors hover:text-foreground [&.active]:bg-foreground [&.active]:text-background"
+              className="py-1 transition-colors hover:text-foreground [&.active]:text-foreground"
             >
               About
             </Link>
           </nav>
-        </header>
-
-        <main className="flex-1">
           <Outlet />
         </main>
       </div>
@@ -48,7 +37,7 @@ function RootLayout() {
           },
         ]}
       />
-    </div>
+    </>
   )
 }
 
